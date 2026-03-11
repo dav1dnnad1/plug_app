@@ -1,26 +1,76 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@600;700&family=General+Sans:wght@300;400;500;600&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base tokens */
+:root{
+  --accent: #007bff;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --text: #0b0b0b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* GLOBAL */
+html,body {
+  @apply bg-white text-black;
+  font-family: 'General Sans', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Headings use display font */
+h1,h2,h3,.hero-title { font-family: 'Clash Display', 'General Sans', sans-serif; }
+
+/* Accent and utility classes */
+.text-accent { color: var(--accent); }
+.bg-accent { background-color: var(--accent); color: #fff; }
+.btn-accent { @apply inline-block px-6 py-3 rounded-full font-semibold; background:var(--accent); color:#fff; transition:all .18s ease; }
+.btn-accent:hover { transform:translateY(-3px); }
+
+/* Glass card style */
+.glass-card {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 10px 30px rgba(13,18,25,0.06);
+  border-radius: 16px;
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.glass-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(13,18,25,0.08); }
+
+/* Hero sizing consistent with the previous "big" look */
+.hero-title { line-height: 0.92; font-weight:700; letter-spacing: -0.02em; }
+@media (min-width:1024px){
+  .hero-title { font-size: 4.5rem; }
+}
+@media (max-width:1023px){
+  .hero-title { font-size: 2.75rem; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Bubbles / categories */
+.bubble {
+  border-radius:9999px;
+  width:96px;
+  height:96px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.bubble:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,0.06); }
+
+/* small helpers */
+.section { padding-top:4.5rem; padding-bottom:4.5rem; }
+.lowercase { text-transform: lowercase; }
+
+.input-field {
+  @apply w-full px-4 py-2 rounded-lg border border-gray-200 bg-white/70 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent;
+}
+
+.btn-accent {
+  @apply px-4 py-2 bg-accent text-white rounded-lg hover:opacity-90 transition font-medium;
 }
